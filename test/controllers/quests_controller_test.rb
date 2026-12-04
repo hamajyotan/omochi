@@ -10,7 +10,7 @@ class QuestsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "td", text: "Visible quest"
-    assert_select "a[href=?]", quest_path(quest.public_id)
+    assert_select "a[href=?][data-turbo-frame='_top']", quest_path(quest.public_id)
   end
 
   test "index shows an empty state" do
