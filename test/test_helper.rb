@@ -30,7 +30,7 @@ end
 
 class ActionDispatch::IntegrationTest
   def auto_sign_in?
-    !is_a?(SessionsControllerTest)
+    !(defined?(SessionsControllerTest) && is_a?(SessionsControllerTest))
   end
 
   setup do
